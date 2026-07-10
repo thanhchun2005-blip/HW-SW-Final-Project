@@ -368,10 +368,12 @@ Project → Run C Simulation
 → File .vcd được tạo trong thư mục solution
 ```
 
-### Xem Waveform
+### Xem Waveform với GTKWave
+
+Sau khi chạy mô phỏng thành công, các file `.vcd` (Value Change Dump) sẽ được tạo ra. Để quan sát dạng sóng:
 
 ```bash
-# Dùng GTKWave để mở file .vcd
+# Sử dụng lệnh terminal để mở file .vcd tương ứng
 gtkwave full_subtractor_trace.vcd
 gtkwave alu_4bit_trace_4cases.vcd
 gtkwave mux_trace.vcd
@@ -379,6 +381,63 @@ gtkwave gcd_waveform.vcd
 gtkwave gcd_hw_sw_waveform.vcd
 gtkwave NN_DigitMult_trace.vcd
 ```
+
+---
+
+## 🔍 Hướng dẫn cài đặt & sử dụng GTKWave trên Windows
+
+GTKWave là phần mềm mã nguồn mở gọn nhẹ dùng để trực quan hóa và phân tích kết quả mô phỏng dạng sóng từ các file VCD được sinh ra bởi SystemC/Verilog/VHDL.
+
+### 1. Hướng dẫn cài đặt
+
+#### Cách 1: Tải trực tiếp bản Portable (Khuyên dùng)
+1. Truy cập trang chủ GTKWave hoặc SourceForge để tải bản zip mới nhất dành cho Windows (ví dụ: `gtkwave-...-win64.zip`).
+2. Giải nén vào một thư mục cố định (ví dụ: `C:\gtkwave`).
+3. Thêm đường dẫn thư mục `bin` (ví dụ: `C:\gtkwave\bin`) vào biến môi trường **System PATH** của Windows để có thể gọi lệnh `gtkwave` từ bất kỳ cửa sổ CMD/PowerShell nào.
+
+#### Cách 2: Cài đặt qua Package Manager (Scoop hoặc Chocolatey)
+Nếu máy bạn có cài đặt Scoop hoặc Chocolatey, mở PowerShell chạy lệnh:
+* **Scoop:** `scoop install gtkwave`
+* **Chocolatey:** `choco install gtkwave`
+
+---
+
+### 2. Các bước xem dạng sóng (Waveform) chi tiết
+
+Khi giao diện GTKWave mở lên với file VCD của bạn:
+
+```
+┌────────────────────────────────────────────────────────┐
+│  GTKWave - [filename.vcd]                              │
+├────────────────────────────────────────────────────────┤
+│ 📁 File  🔍 Search  🛠️ Time  ⚙️ Window                   │
+├───────────────┬────────────────────────────────────────┤
+│ SST (Hierarchy)│ Waveform Viewer                        │
+│ └─ tb (System)│                                        │
+│               │ 0 ns    10 ns   20 ns   30 ns   40 ns  │
+├───────────────┼────────────────────────────────────────┤
+│ Signals       │                                        │
+│ ├─ clk        │ █   █   █   █   █   █   █   █   █   █  │
+│ ├─ A          │ ────[ 48 ]───────────[ 36 ]──────────  │
+│ └─ B          │ ────[ 18 ]───────────[ 24 ]──────────  │
+└───────────────┴────────────────────────────────────────┘
+```
+
+1. **Bước 1: Chọn Module mô phỏng**
+   * Ở khung trên cùng bên trái (**SST** - System Search Tree), click chọn cấu trúc phân cấp module (ví dụ: `tb` hoặc `DUT_FullSubtractor_Instance`).
+2. **Bước 2: Chọn tín hiệu cần quan sát**
+   * Khung phía dưới bên trái (**Signals**) sẽ hiển thị danh sách các cổng/tín hiệu của module đó.
+   * Chọn các tín hiệu bạn muốn xem (giữ `Ctrl` để chọn nhiều tín hiệu), sau đó click nút **Insert** ở góc dưới cùng bên trái hoặc nhấn phím `Enter` để kéo tín hiệu vào vùng hiển thị dạng sóng.
+3. **Bước 3: Thu phóng và Phân tích thời gian**
+   * Sử dụng các nút kính lúp trên thanh công cụ để zoom:
+     * Zoom Fit: Thao tác nhanh để hiển thị toàn bộ khoảng thời gian mô phỏng.
+     * Zoom In / Out (`Ctrl + Shift + +` / `Ctrl + Shift + -`): Phóng to/thu nhỏ để xem chi tiết từng cạnh clock.
+   * Click chuột trái vào bất kỳ vị trí nào trên vùng dạng sóng để đặt **Marker** thời gian giúp đọc giá trị tức thời của tất cả tín hiệu tại điểm đó.
+4. **Bước 4: Lưu cấu hình dạng sóng (.gtkw)**
+   * Để không phải chọn lại tín hiệu ở những lần sau: Chọn **File** → **Write Save File** (hoặc nhấn `Ctrl + S`) để lưu lại cấu hình xem sóng dưới dạng file `.gtkw`.
+   * Lần sau chỉ cần mở nhanh: `gtkwave full_subtractor_trace.vcd full_subtractor_trace.gtkw`.
+
+---
 
 > ⚠️ **Lưu ý:** Đặt đường dẫn project **không có dấu tiếng Việt** để tránh lỗi khi biên dịch trong Vivado HLS.
 
