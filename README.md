@@ -515,5 +515,3 @@ Khi giao diện GTKWave mở lên với file VCD của bạn:
 | Structural Level | Q3: MUX 4-bit ghép từ 4 MUX 1-bit |
 
 ---
-
-*Repo này là sản phẩm của nhóm sinh viên lớp 23119CL1, phục vụ môn học HW/SW Co-Design.*
