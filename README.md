@@ -125,6 +125,12 @@ Mạch full subtractor thực hiện phép trừ 1-bit với 3 đầu vào và 2
 - `subtractor.cpp` — Implement `subtract_process()`, dùng `SC_METHOD` sensitive với 3 input
 - `tb_full_subtractor.cpp` — Testbench duyệt tất cả 8 tổ hợp đầu vào, xuất file `full_subtractor_trace.vcd`
 
+#### 🔷 Kết quả mô phỏng & Waveform
+
+![Hình 1 : Simulation Log của Full Subtractor.](assets/hinh1.jpeg)
+![Hình 2 : Waveform của Full Subtractor.](assets/hinh2.jpeg)
+![Hình 3 : Minh chứng thực hiện](assets/hinh3.jpeg)
+
 ---
 
 ### Câu 2 — 4-bit ALU (Behavioral Level)
@@ -163,6 +169,12 @@ sc_out<sc_uint<1>> carry_borrow_out; // Carry (ADD/INC) hoặc Borrow (SUB/DEC)
 | 3 | AND | 0x3 | 0xA | 0x2 | 0 |
 | 4 | XOR | 0x3 | 0xC | 0xF | 0 |
 
+#### 🔷 Kết quả mô phỏng & Waveform
+
+![Hình 4 : Simulation Log của ALU-4bit.](assets/hinh4.jpeg)
+![Hình 5 : Waveform của ALU-4bit.](assets/hinh5.jpeg)
+![Hình 6 : Minh chứng thực hiện](assets/hinh6.jpeg)
+
 ---
 
 ### Câu 3 — 4-bit 4-to-1 MUX (Structural Level)
@@ -191,6 +203,12 @@ Mỗi `mux_inst` xử lý 1 bit tương ứng của 4 bus đầu vào 4-bit. `se
 #### 🔷 Hai SC_METHOD trong `mux_4bit_4to1`:
 - **`split_inputs_proc`**: Tách từng bit của `data_in[0..3]` ra các tín hiệu 1-bit nội bộ
 - **`combine_outputs_proc`**: Ghép 4 bit đầu ra của 4 mux_inst thành `data_out` 4-bit
+
+#### 🔷 Kết quả mô phỏng & Waveform
+
+![Hình 7 : Simulation Log](assets/hinh7.jpeg)
+![Hình 8 : Waveform](assets/hinh8.jpeg)
+![Hình 9 : Minh chứng](assets/hinh9.jpeg)
 
 ---
 
@@ -222,6 +240,15 @@ Mỗi `mux_inst` xử lý 1 bit tương ứng của 4 bus đầu vào 4-bit. `se
 4. Run Synthesis → Run Implementation → Generate Bitstream
 5. Program Device → Test với switch & LED
 ```
+
+#### 🔷 Minh chứng thực hiện trên Vivado & Zybo
+
+![Hình 10 : Kết quả sau khi Synthesis.](assets/hinh10.jpeg)
+![Hình 11 : Hộp thoại Configuration](assets/hinh11.jpeg)
+![Hình 12: Kết quả sau khi add IP thành công](assets/hinh12.jpeg)
+![Hình 13: Sơ đồ Block Design](assets/hinh13.jpeg)
+![Hình 14 : HDL Wrapper](assets/hinh14.jpeg)
+![Hình 15 : Tạo thành công file cấu hình bitstream để nạp vào board FPGA.](assets/hinh15.jpeg)
 
 ---
 
@@ -264,6 +291,10 @@ ready:  ___________            ___________
 | 17 | 255 | **1** |
 | 255 | 85 | **85** |
 
+#### 🔷 Kết quả mô phỏng & Waveform
+
+![Hình 16 : Simulation output và waveform](assets/hinh16.jpeg)
+
 ---
 
 ### B.1b — GCD Calculator: HW/SW Implementation
@@ -295,6 +326,11 @@ ready:  ___________            ___________
 | `idle` | HW → SW | HW đang rảnh, sẵn sàng nhận lệnh |
 | `done` | HW → SW | Kết quả đã sẵn sàng (1 cycle pulse) |
 | `result` | HW → SW | GCD output 8-bit |
+
+#### 🔷 Kết quả mô phỏng & Waveform
+
+![Hình 17 : Simulation output và waveform (1)](assets/hinh17_1.jpeg)
+![Hình 17 : Simulation output và waveform (2)](assets/hinh17_2.jpeg)
 
 ---
 
@@ -345,6 +381,13 @@ sc_out<bool>        done;      // Kết quả sẵn sàng
 | `0x80000000` | `0x00000002` | `0x00000001` | `0x00000000` |
 | `0x12345678` | `0x00001000` | `0x00000012` | `0x34567000` |
 | `0x9ABCDEF0` | `0x00000010` | `0x00000009` | `0xABCDEF00` |
+
+#### 🔷 Kết quả mô phỏng & Waveform
+
+![Hình 18 : Simulation log của NN_DigitMult_HW (Log)](assets/hinh18_1.jpeg)
+![Hình 18 : Simulation log của NN_DigitMult_HW (Details)](assets/hinh18.jpeg)
+![Hình 19 : Waveform của NN_DigitMult_HW.](assets/hinh19.jpeg)
+![Hình 20 : Minh chứng thực hiện](assets/hinh20.jpeg)
 
 ---
 
