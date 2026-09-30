@@ -11,11 +11,11 @@
 
 ## 👥 Thông tin nhóm
 
-| Họ và tên | MSSV | Vai trò |
-|---|---|---|
-| Nguyễn Minh Khang | 23119070 | Thành viên |
-| Nguyễn Đức Phương | 23119097 | Thành viên |
-| Nguyễn Thành Trung | 23119117 | Thành viên |
+| Họ và tên | Vai trò |
+|---|---|
+| Nguyễn Minh Khang | Thành viên |
+| Nguyễn Đức Phương | Thành viên |
+| Nguyễn Thành Trung | Thành viên |
 
 - **Lớp:** 23119CL1
 - **GVHD:** Assoc. Prof. Phan Van Ca
